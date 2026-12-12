@@ -46,20 +46,6 @@ The starting coordinate is the first principal component of the residual coeffic
 | F508del/E1371W + ATP | 229k | 3.49 Å |
 | E1371Q + ATP | 300k | 2.80 Å |
 
-**Baseline:** cryoSPARC heterogeneous refinement, with each class refined by the same route as ours. It is never used to fit, mask or choose anything. A class map is compared with a baseline map by the correlation of their difference maps from the consensus (8 Å, inside the envelope).
-
-## Results
-
-<details><summary>Class maps next to the baseline maps, per dataset</summary>
-
-![WT + ATP](reference/figures/rpc_J4001.png)
-![WT + T2a nanobody](reference/figures/rpc_J4624.png)
-![F508del/E1371W + ATP](reference/figures/rpc_J2708.png)
-![E1371Q + ATP](reference/figures/rpc_J399.png)
-
-Bottom row of each panel: the 8 RPC classes, ordered along the first coordinate. Top row: heterogeneous-refinement classes, each above an RPC class (one per RPC class, most similar pairs first; E1371Q classes C12–C14, under 9k particles each, are not shown).
-</details>
-
 **Limitations.**
 - The particles form a continuum, so K is a resolution choice and the number of classes is not a count of states.
 - Not every heterogeneous-refinement class has a close RPC counterpart.
@@ -115,35 +101,13 @@ Methods and software this repository uses or adapts:
 - Pettersen EF, Goddard TD, Huang CC, et al. UCSF ChimeraX: structure visualization for researchers, educators, and developers. *Protein Sci* 30, 70–82 (2021).
 - Burnley T, Palmer CM, Winn M. Recent developments in the CCP-EM software suite. *Acta Cryst D* 73, 469–477 (2017). — mrcfile.
 
-**Validation conventions**
+**Validation**
 - Jeon M, Raghu R, Astore M, et al. CryoBench: diverse and challenging datasets for the heterogeneity problem in cryo-EM. *NeurIPS Datasets and Benchmarks* (2024).
-- Rosenthal PB, Henderson R. Optimal determination of particle orientation, absolute hand, and contrast loss in single-particle electron cryomicroscopy. *J Mol Biol* 333, 721–745 (2003). — FSC 0.143.
-- Scheres SHW, Chen S. Prevention of overfitting in cryo-EM structure determination. *Nat Methods* 9, 853–854 (2012). — independent half maps.
 
 **Structures**
 - Liu F, Zhang Z, Csanády L, Gadsby DC, Chen J. Molecular structure of the human CFTR ion channel. *Cell* 169, 85–95 (2017). — PDB 5UAK.
 - Zhang Z, Liu F, Chen J. Molecular structure of the ATP-bound, phosphorylated human CFTR. *PNAS* 115, 12757–12762 (2018). — PDB 6MSM.
 
-**Residual model and clustering**
-- Tipping ME, Bishop CM. Probabilistic principal component analysis. *J R Stat Soc B* 61, 611–622 (1999).
-- Dempster AP, Laird NM, Rubin DB. Maximum likelihood from incomplete data via the EM algorithm. *J R Stat Soc B* 39, 1–38 (1977).
-- Björck Å, Golub GH. Numerical methods for computing angles between linear subspaces. *Math Comput* 27, 579–594 (1973). — fold reproducibility.
-- Schönemann PH. A generalized solution of the orthogonal Procrustes problem. *Psychometrika* 31, 1–10 (1966).
-- Lloyd SP. Least squares quantization in PCM. *IEEE Trans Inf Theory* 28, 129–137 (1982). — k-means.
-
-**Class matching, testing and K**
-- Kuhn HW. The Hungarian method for the assignment problem. *Nav Res Logist Q* 2, 83–97 (1955).
-- Hartigan JA, Hartigan PM. The dip test of unimodality. *Ann Stat* 13, 70–84 (1985).
-- Lindeberg T. Feature detection with automatic scale selection. *Int J Comput Vis* 30, 79–116 (1998). — scale-normalized Laplacian of Gaussian.
-- Theiler J, Eubank S, Longtin A, Galdrikian B, Farmer JD. Testing for nonlinearity in time series: the method of surrogate data. *Physica D* 58, 77–94 (1992). — phase-randomized null.
-- Gumbel EJ. *Statistics of Extremes*. Columbia University Press (1958).
-- Lawson CL, Hanson RJ. *Solving Least Squares Problems*. Prentice-Hall (1974). — non-negative least squares.
-
-**Physics check**
-- Efron B. Bootstrap methods: another look at the jackknife. *Ann Stat* 7, 1–26 (1979).
-- Dashti A, Schwander P, Langlois R, et al. Trajectories of the ribosome as a Brownian nanomachine. *PNAS* 111, 17492–17497 (2014). — free-energy landscapes from cryo-EM occupancies.
-- Edelsbrunner H, Letscher D, Zomorodian A. Topological persistence and simplification. *Discrete Comput Geom* 28, 511–533 (2002). — basin merge tree.
-- Atilgan AR, Durell SR, Jernigan RL, Demirel MC, Keskin O, Bahar I. Anisotropy of fluctuation dynamics of proteins with an elastic network model. *Biophys J* 80, 505–515 (2001).
 
 **Libraries**
 - Paszke A, et al. PyTorch: an imperative style, high-performance deep learning library. *NeurIPS* (2019).
